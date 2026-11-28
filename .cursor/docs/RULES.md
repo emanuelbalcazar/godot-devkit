@@ -55,5 +55,6 @@ Comandos, en cualquier juego. No escriben la lógica. `/format` acomoda el texto
 | `/import` | Importa el proyecto para que una clase nueva exista |
 | `/numbers` | Contrasta una cifra cerrada con el código |
 | `/capture` | Saca capturas si el juego ya tiene ese script |
+| `/devlog` | Sube la compilación, actualiza las novedades y genera el póster |
 
 La hoja en blanco de un juego es [TEMPLATE.md](TEMPLATE.md). La bitácora en blanco es [TEMPLATE-LOG.md](TEMPLATE-LOG.md). Lo que ya es de un título vive en `docs/` de ese juego.

@@ -62,6 +62,7 @@ En el juego, en el chat de Cursor:
 | `/import` | Importa el proyecto para que un `class_name` nuevo exista. |
 | `/numbers` | Contrasta una cifra cerrada con el código. |
 | `/capture` | Saca capturas si el juego ya tiene ese script. |
+| `/devlog` | Sube la compilación, actualiza las novedades y genera el póster. No lo sube a git. |
 
 ## Qué queda en cada lado
 
