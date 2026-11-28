@@ -1,8 +1,18 @@
 ---
-description: Todo nombre va en inglés.
+description: Los identificadores van en inglés. La documentación queda en español.
 alwaysApply: true
 ---
 
 # Nombres
 
-El nombre de cada carpeta y de cada archivo va en inglés. También el nodo, el recurso, el script, la variable, la función, la señal, la animación y la acción. El contenido de la documentación queda en español.
+Los identificadores van en inglés, para que el proyecto se lea igual en cualquier juego. El contenido de la documentación queda en español.
+
+En inglés van la carpeta, el archivo, el nodo, el recurso, el script, la variable, la función, la señal, la animación y la acción. El texto que muestra el juego vive en la ficha. Esta regla no lo mueve.
+
+```
+# Mal: la carpeta y la función en español.
+scripts/enemigos/golpear.gd
+
+# Bien: el identificador en inglés. La documentación, en español.
+scripts/enemies/hit.gd
+```

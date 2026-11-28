@@ -1,15 +1,15 @@
 ---
-description: Siempre evaluar si un dato va en un .tres y avisar. No crearlo.
+description: Cada dato se evalúa para un .tres y se avisa. La ficha no se crea sola.
 alwaysApply: true
 ---
 
 # Cuándo avisar un .tres
 
-Cada vez que aparece un dato, se evalúa si va en un `.tres`. No importa cuánto código haya ni si ya existe configuración.
+Cada dato se evalúa para ver si va en un `.tres`, antes de dejarlo escrito en un script. No importa cuánto código haya ni si ya existe configuración.
 
 Va en una ficha si se cambia seguido, o si lo comparte otro personaje, un enemigo o un arma. Si es un solo número de una sola regla, se queda en el script.
 
-Si conviene una ficha, decilo: qué dato es, por qué el `.tres` lo ordena, y qué sigue en el script. No crees el archivo. La ficha la crea la persona cuando diga que sí.
+Si conviene una ficha, el aviso dice tres cosas: qué dato es, por qué el `.tres` lo ordena, y qué sigue en el script. No se crea el archivo. La ficha la crea la persona cuando diga que sí.
 
 ```gdscript
 # Se queda: un solo número de una sola regla.

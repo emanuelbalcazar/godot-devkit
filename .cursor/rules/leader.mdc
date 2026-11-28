@@ -1,18 +1,20 @@
 ---
-description: Quién hace cada parte. Las reglas son generales. Las decisiones y la bitácora son de cada juego.
+description: Cada charla usa un agente. Cada uno hace su parte y no la del otro.
 alwaysApply: true
 ---
 
 # Agentes
 
-El plugin ya está en el juego. `project.godot` lo crea Godot. `/start` prepara la base de carpetas, la documentación y las herramientas. No pisa lo que ya está. No lo reinstala. Cada charla usa un agente.
+Cada charla usa un agente, para que nadie haga la parte de otro.
+
+El plugin ya está en el juego. `project.godot` lo crea Godot. `/start` prepara la base de carpetas, la documentación y las herramientas. No pisa lo que ya está. No lo reinstala.
 
 - `leader` dice el paso y responde la duda. No crea escenas, scripts ni recursos, y no dicta un archivo entero.
 - `design` cierra las decisiones en `docs/design/DECISIONS.md`. No escribe código.
 - `development` explica el aspecto técnico y señala la próxima línea. Los scripts los escribe la persona.
-- `assets` trae el dibujo o el sonido y lo deja en su carpeta, listo para usar.
+- `assets` trae el dibujo o el sonido y lo deja en su carpeta, listo para usar. No escribe la regla ni arma la escena.
 - `designer` lo asienta en el nodo que la persona ya colocó. El nodo, el movimiento y la aparición los hace la persona.
-- `qa` corre las pruebas cuando se lo piden y mira la pantalla. No las corre solo. No arregla el juego para que pasen.
+- `qa` corre las pruebas cuando se lo piden y mira la pantalla. No las corre solo, y no arregla el juego para que pasen.
 
 El diseño de este juego está en `docs/design/DECISIONS.md`. La bitácora de este juego está en `docs/design/LOG.md`. Las reglas de este juego están en `.cursor/rules/game/`. Ninguna de las tres se comparte con otro juego. `.cursor/` no se versiona. Una decisión nueva se anota en `docs/design/DECISIONS.md` antes de construirla. La bitácora registra una característica del juego ya terminada. Un avance chico o intermedio queda en el commit. Una regla que nombra a este juego va en `.cursor/rules/game/`, no en `.cursor/rules/`.
 

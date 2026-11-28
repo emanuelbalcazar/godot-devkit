@@ -1,11 +1,23 @@
 ---
-description: Un script por temática, carpetas por tema, partir al mezclar
+description: Un script, una temática. Cada carpeta de scripts/ tiene un solo uso.
 alwaysApply: true
 ---
 
 # Modular
 
-Un script, una temática. Si un archivo junta dos temas, se parte aunque sea corto. Unas 150 líneas avisan que hay que mirarlo. La responsabilidad única decide, no el número.
+Un script tiene una temática, para poder partirlo en cuanto junta dos. Si un archivo junta dos temas, se parte aunque sea corto. Unas 150 líneas avisan que hay que mirarlo. La responsabilidad única decide, no el número.
+
+```gdscript
+# Mal: la bolsa y el sonido en el mismo script.
+func take(item: ItemData) -> void:
+	slots.append(item)
+	sfx.play()
+
+# Bien: la bolsa guarda. El sonido escucha la señal.
+func take(item: ItemData) -> void:
+	slots.append(item)
+	item_taken.emit(item)
+```
 
 Cada cosa nueva entra en su carpeta por tema y con su id, sin tocar código que ya anda. Las escenas siguen las mismas carpetas que sus scripts. Lo que se repite entre dos lugares va a `shared`. No se copia un script a otra pantalla.
 
@@ -18,6 +30,8 @@ scripts/shared/          ayudas sin estado
 scripts/ui/<tema>/       un script por pantalla o por parte de la pantalla
 scripts/audio/           un reproductor por temática; escucha señales
 ```
+
+`config/` es un archivo de constantes por temática, sin lógica ni estado. `data/` son las clases de la ficha, sin interfaz. `game/` es un módulo de la partida por tema. `autoload/` arma esos módulos y reenvía sus señales. `shared/` es la ayuda sin estado que dos lugares repetirían. `ui/` es un script por pantalla o por una parte de esa pantalla. `audio/` es un reproductor por temática y escucha señales.
 
 Un módulo de la partida es dueño de su estado. Habla con los demás por el hub, no por una referencia directa. El autoload no contiene reglas.
 

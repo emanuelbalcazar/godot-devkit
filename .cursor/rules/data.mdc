@@ -1,9 +1,11 @@
 ---
-description: El contenido vive en fichas. Un if comprueba una situación, no un tipo
+description: Un enemigo o un ítem nuevo es una ficha. Un if no nombra un tipo.
 alwaysApply: true
 ---
 
 # Datos
+
+Un enemigo o un ítem nuevo es una ficha, y no toca un script que ya anda.
 
 Tres lugares, tres razones para cambiar:
 
@@ -33,7 +35,7 @@ for id in ["a", "b", "c"]:
 
 Antes de escribir un `if`: ¿esto cambia cuando aparece un tipo nuevo? Si sí, es un campo en la ficha, una tabla en `config/`, o una entrada en un registro de estrategias.
 
-Donde el comportamiento cambia por tipo hay una clase base, una clase por forma y un registro que elige según un campo de la ficha. Agregar una forma es un archivo y una línea en el registro. La regla que llama `of(data.campo)` no cambia. La clave vacía es el caso nulo.
+Donde el comportamiento cambia por tipo hay una clase base, una clase por forma y un registro que elige según un campo de la ficha. Agregar una forma es un archivo y una línea en el registro. La regla que llama `of(data.campo)` no cambia. La clave vacía es el caso nulo. Quién hereda y quién se compone está en la regla de sólido.
 
 Una habilidad declara qué estadística suma. El módulo pide la estadística (`bonus_of("vida_max")`), no el nombre de la habilidad.
 

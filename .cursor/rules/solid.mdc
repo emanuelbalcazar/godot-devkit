@@ -1,17 +1,35 @@
 ---
-description: Principios SOLID obligatorios en el juego
+description: Un enemigo o un ítem nuevo no toca scripts existentes. La herencia es solo para una forma de comportamiento.
 alwaysApply: true
 ---
 
 # Sólido
 
+Agregar un enemigo o un ítem no toca ningún script existente. Los principios SOLID y las clases de GDScript existen para que eso siga siendo cierto.
+
+Un enemigo o un ítem nuevo es una ficha `.tres`. Si el cuerpo en el mundo es distinto, es una escena que ya usa el script de ese tipo. Una forma de comportamiento que nadie tenía es una clase que extiende la base y una línea en el registro. La regla que llama `of(data.campo)` no se modifica. El detalle de la ficha está en la regla de datos.
+
+## Una razón (S)
+
 Cada script tiene una sola razón para cambiar. Lo que pinta no calcula. Lo que calcula no pinta. Lo que guarda no sortea. Lo que sortea no dibuja.
 
-Abierto a extender, cerrado a modificar. Un caso nuevo (enemigo, arma, habilidad, misión, efecto, forma de lanzar) es un archivo nuevo, una ficha o una línea en un registro. No se agrega un `if` a una regla que ya anda.
+El script de un enemigo no conoce la lista de enemigos. Los números y el texto viven en la ficha.
 
-Quien extiende una base cumple lo que la base promete. Cambia el punto pensado para cambiar. No rompe lo común.
+## Abierto y cerrado (O)
 
-Los módulos exponen pocas funciones. La pantalla pide solo lo que usa. Una ayuda sin estado es `static` en `shared/`.
+Abierto a extender, cerrado a modificar. Otro enemigo u otro ítem es un archivo nuevo, una ficha o una línea en un registro. No se agrega un `if` a una regla que ya anda.
+
+## La sustitución (L)
+
+Quien extiende una base cumple lo que la base promete: mismos parámetros, mismo sentido del retorno y las mismas señales. Cambia el punto pensado para cambiar. No vacía el método ni rompe lo común.
+
+Quien llama usa la base. No pregunta el tipo concreto. Cualquier ficha de ese tipo entra por el mismo camino.
+
+## Pocas funciones (I)
+
+Los módulos exponen pocas funciones. La pantalla pide solo lo que usa. La del inventario pide solo lo que muestra. Una ayuda sin estado es `static` en `shared/`.
+
+## La señal (D)
 
 La dependencia va hacia señales y datos, no hacia quien las usa. La partida emite (`damaged`, `leveled`, `loot_opened`). La interfaz y el sonido escuchan. Ningún módulo de la partida llama a un reproductor ni abre una ventana.
 
@@ -22,4 +40,25 @@ sfx.play()
 
 # Bien: el combate avisa. Otros escuchan.
 damaged.emit(damage, critical)
+```
+
+## Clases
+
+GDScript tiene clases y herencia: `class_name` y `extends`. No tiene herencia múltiple.
+
+Otro enemigo u otro ítem no es una subclase. Es otra ficha. La herencia es para una forma de comportamiento que la ficha elige. Quien llama usa la base.
+
+Combate, bolsa y nivel no se heredan entre sí. El hub los compone: cada módulo es dueño de su estado.
+
+El script extiende el tipo de Godot que ya es (`CharacterBody2D`, `Area2D`, `Resource`, `RefCounted`). No se apilan bases propias para juntar campos.
+
+Lo que se combina se compone: un nodo hijo, un módulo o una ayuda `static`.
+
+```gdscript
+# Mal: la regla pregunta el tipo concreto.
+if enemy is Goblin:
+	enemy.steal()
+
+# Bien: la ficha elige la clase. Quien llama usa la base.
+EnemyAttacks.of(data.attack).perform(body, data)
 ```

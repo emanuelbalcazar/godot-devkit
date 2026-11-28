@@ -1,8 +1,19 @@
 ---
-description: La documentación del juego vive en docs/. La del plugin vive en .cursor/docs/.
+description: La documentación del juego vive en docs/. La del plugin, en .cursor/docs/.
 alwaysApply: true
 ---
 
 # Documentación
 
-La documentación del juego vive en `docs/`. Un tema que se separa va en una subcarpeta. El README queda en la raíz. Las reglas generales y la arquitectura del plugin viven en `.cursor/docs/`. No se mezclan con `docs/`.
+La documentación del juego vive en `docs/`, para no mezclarla con la del plugin.
+
+Un tema del juego que se separa va en una subcarpeta de `docs/`. El README queda en la raíz del proyecto. Las reglas generales y la arquitectura del plugin viven en `.cursor/docs/`. No se mezclan con `docs/`.
+
+```
+# Mal: la arquitectura del plugin dentro del juego.
+docs/ARCHITECTURE.md
+
+# Bien: el juego en docs/. El plugin en .cursor/docs/.
+docs/design/DECISIONS.md
+.cursor/docs/ARCHITECTURE.md
+```

@@ -1,11 +1,11 @@
 ---
-description: Comentarios, tipos y lo que no se comenta
+description: Encabezado ##, tipos, y comentario solo de lo que no se lee solo.
 alwaysApply: true
 ---
 
 # Comentarios
 
-Cada script abre con un comentario `##` que dice para qué está, antes de `extends` o `class_name`.
+Cada script abre con un comentario `##` que dice para qué está, antes de `extends` o `class_name`, para no comentar lo que el código ya dice.
 
 ```gdscript
 ## Sube de nivel. No pinta la barra.
@@ -13,7 +13,17 @@ class_name Progression
 extends RefCounted
 ```
 
-Se comenta en español lo que no se lee solo: la función cuyo nombre no alcanza, y el tramo que no se sigue de una leída. No se comenta lo obvio (`# suma 1`, `# el jugador`).
+Se comenta en español lo que no se lee solo: la función cuyo nombre no alcanza, y el tramo que no se sigue de una leída.
+
+```gdscript
+# Mal: el comentario repite la línea.
+# Suma uno.
+count += 1
+
+# Bien: el comentario dice lo que el nombre no alcanza.
+# El rango 0 todavía no existe: la ficha arranca en 1.
+rank = maxi(rank, 1)
+```
 
 Se tipan las variables, los parámetros y el retorno. `var hp: int`. `func hit(amount: int) -> void`. Un `:=` sobre un `Variant` no se usa: se escribe el tipo.
 

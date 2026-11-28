@@ -1,11 +1,11 @@
 ---
-description: Validar fichas al arrancar. Las pruebas cubren lo importante y se corren si se piden.
+description: Una ficha rota se ve al arrancar. /test corre solo si se pide.
 alwaysApply: true
 ---
 
 # Validaciones
 
-Una ficha mal escrita no falla hasta que alguien la usa. Se revisa al arrancar.
+Una ficha rota se ve al arrancar, y `/test` corre solo si se pide. Una ficha mal escrita no falla hasta que alguien la usa.
 
 Un chequeo de contenido recorre el catálogo y avisa con `push_warning` si una ficha nombra algo que no existe: un lanzamiento, un efecto, un paso de misión, una estadística, o la escena de un enemigo. Un error de contenido se ve el primer día.
 

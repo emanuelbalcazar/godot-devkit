@@ -1,8 +1,18 @@
 ---
-description: Una regla es genérica. No nombra el estado actual del proyecto.
+description: Una regla vale para cualquier juego. Si el juego crece, no se reescribe.
 alwaysApply: true
 ---
 
 # Reglas genéricas
 
-Una regla del plugin vale para cualquier juego. No nombra un título, un personaje, una cifra ni un estado de un proyecto. Si habría que reescribirla cuando el juego crece, está mal escrita. Lo que solo vale para un título va en `.cursor/rules/game/` de ese juego.
+Una regla del plugin vale para cualquier juego. Si habría que reescribirla cuando el juego crece, está mal escrita.
+
+No nombra un título, un personaje, una cifra ni un estado de un proyecto. Lo que solo vale para un título va en `.cursor/rules/game/` de ese juego.
+
+```
+# Mal: la regla nombra el momento de un proyecto.
+El jugador ya tiene tres pociones.
+
+# Bien: la misma frase sigue valiendo cuando el juego crece.
+Un ítem nuevo es una ficha. No toca un script que ya anda.
+```

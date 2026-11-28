@@ -10,19 +10,20 @@ El contenido es un `.tres`. La regla es un script. La forma es una escena. Un co
 
 | Regla | Obliga a |
 |---|---|
-| [solid](../rules/solid.mdc) | Una responsabilidad por script, extender sin modificar, señales en vez de llamadas a la pantalla |
-| [modular](../rules/modular.mdc) | Una temática por archivo, carpetas por tema, partir al mezclar |
+| [solid](../rules/solid.mdc) | Un enemigo o un ítem nuevo no toca scripts existentes. La herencia es solo para una forma de comportamiento |
+| [modular](../rules/modular.mdc) | Un script, una temática. Cada carpeta de `scripts/` tiene un solo uso |
 | [organization](../rules/organization.mdc) | Cada cosa tiene un solo lugar y se encuentra por la carpeta y el nombre |
-| [data](../rules/data.mdc) | Fichas, config, y un `if` que no nombra un tipo |
-| [generic](../rules/generic.mdc) | Una regla no nombra el estado del proyecto. Si crece el juego, no se reescribe |
-| [tres](../rules/tres.mdc) | Siempre evaluar si un dato va en un `.tres` y avisar. No crearlo |
-| [nodes](../rules/nodes.mdc) | El nodo y el recurso quedan configurados, y el nombre dice el tipo |
-| [names](../rules/names.mdc) | Todo nombre va en inglés |
-| [docs](../rules/docs.mdc) | La documentación del juego vive en `docs/`. El README queda en la raíz |
-| [scenes](../rules/scenes.mdc) | La forma en el editor; el script solo da función |
+| [data](../rules/data.mdc) | Un enemigo o un ítem nuevo es una ficha. Un `if` no nombra un tipo |
+| [generic](../rules/generic.mdc) | Una regla vale para cualquier juego. Si el juego crece, no se reescribe |
+| [tres](../rules/tres.mdc) | Cada dato se evalúa para un `.tres` y se avisa. La ficha no se crea sola |
+| [nodes](../rules/nodes.mdc) | El nodo y el recurso quedan configurados. El nombre dice el tipo |
+| [names](../rules/names.mdc) | Los identificadores van en inglés. La documentación queda en español |
+| [docs](../rules/docs.mdc) | La documentación del juego vive en `docs/`. La del plugin, en `.cursor/docs/` |
+| [scenes](../rules/scenes.mdc) | La forma se edita en la escena. El script solo da función |
 | [comments](../rules/comments.mdc) | Encabezado `##`, tipos, y comentario solo de lo que no se lee solo |
-| [validation](../rules/validation.mdc) | Las pruebas cubren lo importante y se corren si se piden |
-| [commits](../rules/commits.mdc) | `/commit` lee el staging, arma el mensaje y copia el comando. Nadie lo ejecuta |
+| [validation](../rules/validation.mdc) | Una ficha rota se ve al arrancar. `/test` corre solo si se pide |
+| [commits](../rules/commits.mdc) | `/commit` copia el comando. Nadie lo ejecuta |
+| [leader](../rules/leader.mdc) | Cada charla usa un agente. Cada uno hace su parte y no la del otro |
 
 `project.godot` lo crea Godot. `install.cmd` recibe la carpeta donde buscar, recorre sus subcarpetas y copia el plugin en cada juego. No crea `project.godot`. `/start` exige que el proyecto y el plugin ya estén. Crea la base de carpetas, el README, la documentación que falte y el runner de pruebas. No pisa lo que ya está y no reinstala el plugin. Las decisiones y la bitácora se escriben en ese juego.
 

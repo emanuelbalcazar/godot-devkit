@@ -1,11 +1,11 @@
 ---
-description: La forma se edita en la escena. El script solo da función
+description: La forma se edita en la escena. El script solo da función.
 alwaysApply: true
 ---
 
 # Escenas
 
-La forma se edita en el editor. Una pantalla, un cuadro, la barra y un mapa son una escena `.tscn`. Ahí van los nodos, la textura, la fuente, el color, la posición y el tamaño.
+La forma se edita en el editor, para que la escena del editor y la del juego sean la misma. Una pantalla, un cuadro, la barra y un mapa son una escena `.tscn`. Ahí van los nodos, la textura, la fuente, el color, la posición y el tamaño.
 
 El script de esa escena solo da función: lee datos, escribe el texto, muestra u oculta, conecta la entrada y las señales.
 
@@ -13,6 +13,18 @@ El script de esa escena solo da función: lee datos, escribe el texto, muestra u
 - No le cambia la posición, el ancho ni el alto a un nodo que ya está en la escena.
 - Las distancias se acomodan a mano. El script no las recalcula ni las cierra.
 - Con el texto de ejemplo, el editor y el juego muestran la misma escena.
+
+```gdscript
+# Mal: la pantalla nace en el script.
+func _ready() -> void:
+	var label := Label.new()
+	label.position = Vector2(12, 8)
+	add_child(label)
+
+# Bien: el nodo ya está en la escena. El script escribe el texto.
+func _ready() -> void:
+	title.text = data.title
+```
 
 La excepción es el alto, y solo si el texto o los beneficios no entran en lo que la escena ya muestra. El script mide ese alto de más y estira el marco hacia abajo. No mueve el costado. El marco y los bloques siguen siendo nodos de la escena. Un cartelito no se crea en el script.
 

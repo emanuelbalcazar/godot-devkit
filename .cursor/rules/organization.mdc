@@ -5,4 +5,16 @@ alwaysApply: true
 
 # Organización
 
-Cada cosa tiene un solo lugar. La carpeta y el nombre alcanzan para encontrarla. Lo que comparte tema vive junto. Un archivo suelto o una segunda carpeta para el mismo tema no se quedan.
+Cada cosa tiene un solo lugar, para encontrarla por la carpeta y el nombre. Lo que comparte tema vive junto.
+
+Un archivo suelto o una segunda carpeta para el mismo tema no se quedan. La escena de un enemigo vive junto al script de ese enemigo. Las carpetas de `scripts/` y qué va en cada una están en la regla modular.
+
+```
+# Mal: el mismo tema suelto y repartido.
+scripts/enemy.gd
+scripts/combat/enemy_hit.gd
+
+# Bien: el tema junto. La carpeta y el nombre alcanzan.
+scripts/enemies/enemy.gd
+scripts/enemies/enemy_hit.gd
+```
