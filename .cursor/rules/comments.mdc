@@ -1,0 +1,20 @@
+---
+description: Comentarios, tipos y lo que no se comenta
+alwaysApply: true
+---
+
+# Comentarios
+
+Cada script abre con un comentario `##` que dice para qué está, antes de `extends` o `class_name`.
+
+```gdscript
+## Sube de nivel. No pinta la barra.
+class_name Progression
+extends RefCounted
+```
+
+Se comenta en español lo que no se lee solo: la función cuyo nombre no alcanza, y el tramo que no se sigue de una leída. No se comenta lo obvio (`# suma 1`, `# el jugador`).
+
+Se tipan las variables, los parámetros y el retorno. `var hp: int`. `func hit(amount: int) -> void`. Un `:=` sobre un `Variant` no se usa: se escribe el tipo.
+
+Un número que afina el juego no se explica con un comentario al lado de un literal suelto. El número va a `config/` o a la ficha, y el nombre de la constante dice qué es.

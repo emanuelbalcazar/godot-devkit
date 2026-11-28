@@ -1,0 +1,12 @@
+---
+description: Un commit se entrega como comando. Nunca lo ejecuta el asistente.
+alwaysApply: true
+---
+
+# Commits
+
+Cuando se pida un commit, se usa la skill `commit` (el comando `/commit`). Lee el staging, arma el mensaje y copia al portapapeles `git commit -m '...'` para pegarlo a mano.
+
+El asistente no commitea. No corre `git add`, `git commit`, `git commit --amend` ni ningún otro comando de git que escriba historia.
+
+Si no hay nada en staging, se dice y no se arma el comando. El mensaje dice por qué, en una o dos frases, y empieza con `feat:`, `fix:`, `test:` o `doc:`. Si el staging mezcla temas, se proponen varios commits y no se copia un solo comando. Quien commitea es la persona, en su terminal.

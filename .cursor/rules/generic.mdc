@@ -1,0 +1,8 @@
+---
+description: Una regla es genérica. No nombra el estado actual del proyecto.
+alwaysApply: true
+---
+
+# Reglas genéricas
+
+Una regla del plugin vale para cualquier juego. No nombra un título, un personaje, una cifra ni un estado de un proyecto. Si habría que reescribirla cuando el juego crece, está mal escrita. Lo que solo vale para un título va en `.cursor/rules/game/` de ese juego.

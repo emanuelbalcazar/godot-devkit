@@ -1,0 +1,25 @@
+---
+description: La forma se edita en la escena. El script solo da función
+alwaysApply: true
+---
+
+# Escenas
+
+La forma se edita en el editor. Una pantalla, un cuadro, la barra y un mapa son una escena `.tscn`. Ahí van los nodos, la textura, la fuente, el color, la posición y el tamaño.
+
+El script de esa escena solo da función: lee datos, escribe el texto, muestra u oculta, conecta la entrada y las señales.
+
+- No crea la interfaz en `_ready`.
+- No le cambia la posición, el ancho ni el alto a un nodo que ya está en la escena.
+- Las distancias se acomodan a mano. El script no las recalcula ni las cierra.
+- Con el texto de ejemplo, el editor y el juego muestran la misma escena.
+
+La excepción es el alto, y solo si el texto o los beneficios no entran en lo que la escena ya muestra. El script mide ese alto de más y estira el marco hacia abajo. No mueve el costado. El marco y los bloques siguen siendo nodos de la escena. Un cartelito no se crea en el script.
+
+Un mapa se pinta en el TileMap de su escena. No se rellena celda por celda al arrancar.
+
+Lo que varias pantallas repiten (etiquetas, colores, textos) va a `shared`. No se copia.
+
+Una misión nueva es un recurso. Usa el cuadro de misión que ya existe. No es otra escena.
+
+Antes de cerrar una pantalla, mirarla. Nada cortado, nada pegado, nada con un hueco de más, filas alineadas.

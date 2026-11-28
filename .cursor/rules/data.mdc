@@ -1,0 +1,40 @@
+---
+description: El contenido vive en fichas. Un if comprueba una situación, no un tipo
+alwaysApply: true
+---
+
+# Datos
+
+Tres lugares, tres razones para cambiar:
+
+- Contenido (enemigo, ítem, habilidad, misión): un `Resource` `.tres`.
+- Regla (cómo se calcula el daño, cómo se gana experiencia): un módulo.
+- Forma (pantalla, cuerpo, mapa): una escena `.tscn`.
+
+La prueba de la base: agregar un enemigo, un ítem o una habilidad no toca ningún script existente.
+
+Todo lo que describe un contenido está en su ficha: números, texto, estadística, armas que admite, comportamiento que lo distingue. Si para entenderlo hay que leer un script, falta un campo. El texto va en la ficha con marcadores (`{amount}`, `{time}`). Los módulos devuelven números. La frase la arma la interfaz.
+
+El script no conoce un id. No existe `if item.id == "espada"`. Vacío significa cualquiera, no un valor mágico como `"ninguna"`.
+
+Un `if` comprueba una situación: vida en cero, sin rango, bolsa llena, enemigo al alcance, maná insuficiente. No nombra un enemigo, un ítem, una habilidad ni un efecto.
+
+```gdscript
+# Prohibido dentro de una regla.
+if kind == "goblin":
+	pass
+if item.slot == "escudo":
+	pass
+if effect == "veneno":
+	pass
+for id in ["a", "b", "c"]:
+	pass
+```
+
+Antes de escribir un `if`: ¿esto cambia cuando aparece un tipo nuevo? Si sí, es un campo en la ficha, una tabla en `config/`, o una entrada en un registro de estrategias.
+
+Donde el comportamiento cambia por tipo hay una clase base, una clase por forma y un registro que elige según un campo de la ficha. Agregar una forma es un archivo y una línea en el registro. La regla que llama `of(data.campo)` no cambia. La clave vacía es el caso nulo.
+
+Una habilidad declara qué estadística suma. El módulo pide la estadística (`bonus_of("vida_max")`), no el nombre de la habilidad.
+
+Las fichas son de solo lectura. El estado vive en los módulos. `load()` devuelve el mismo objeto: no se modifica una ficha en runtime.

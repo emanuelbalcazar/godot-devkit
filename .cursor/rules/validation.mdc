@@ -1,0 +1,24 @@
+---
+description: Validar fichas al arrancar. Las pruebas cubren lo importante y se corren si se piden.
+alwaysApply: true
+---
+
+# Validaciones
+
+Una ficha mal escrita no falla hasta que alguien la usa. Se revisa al arrancar.
+
+Un chequeo de contenido recorre el catálogo y avisa con `push_warning` si una ficha nombra algo que no existe: un lanzamiento, un efecto, un paso de misión, una estadística, o la escena de un enemigo. Un error de contenido se ve el primer día.
+
+Las pruebas son `tests/test_*.gd`, extienden `SceneTree` y corren sin ventana. Cada una imprime `RESULT OK` al terminar, o `FAIL` y qué falló. Un runner las corre todas y falla si hay un error de script, un `FAIL` o falta el `RESULT OK`.
+
+Una prueba cubre algo importante: una regla con números conocidos, una decisión cerrada, o que una escena que el juego usa cargue. No se escribe una prueba por un detalle chico ni por una medición de un momento.
+
+No se corren sin preguntar. Las corre quien lo pide, con `/test`. Si el cambio se ve en pantalla, se mira. Nada cortado, nada pegado.
+
+Trampas que se evitan:
+
+- Un `class_name` nuevo no existe hasta importar. Sin eso, `--script` no lo ve.
+- En `--script`, un `load()` a nivel de clase que usa un autoload se carga dentro de `_init`, después de esperar los cuadros.
+- Un `.tscn` o `.tres` se escribe en UTF-8 sin BOM.
+- Los `.uid` se versionan con su archivo.
+- Mover una escena obliga a actualizar las rutas que la citan. El chequeo y una prueba que instancie las escenas lo detectan.

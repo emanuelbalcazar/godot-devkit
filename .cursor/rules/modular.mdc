@@ -1,0 +1,28 @@
+---
+description: Un script por temática, carpetas por tema, partir al mezclar
+alwaysApply: true
+---
+
+# Modular
+
+Un script, una temática. Si un archivo junta dos temas, se parte aunque sea corto. Unas 150 líneas avisan que hay que mirarlo. La responsabilidad única decide, no el número.
+
+Cada cosa nueva entra en su carpeta por tema y con su id, sin tocar código que ya anda. Las escenas siguen las mismas carpetas que sus scripts. Lo que se repite entre dos lugares va a `shared`. No se copia un script a otra pantalla.
+
+```
+scripts/config/          constantes, un archivo por temática, sin lógica ni estado
+scripts/data/            clases Resource, cuentas de la ficha, sin interfaz
+scripts/game/            un módulo de la partida por tema
+scripts/autoload/        el hub arma los módulos y reenvía señales; no tiene reglas
+scripts/shared/          ayudas sin estado
+scripts/ui/<tema>/       un script por pantalla o por parte de la pantalla
+scripts/audio/           un reproductor por temática; escucha señales
+```
+
+Un módulo de la partida es dueño de su estado. Habla con los demás por el hub, no por una referencia directa. El autoload no contiene reglas.
+
+Una pantalla con varias funciones se reparte en nodos hijos, cada uno con su script.
+
+Una cifra que afina el juego va a `config/`. Una cifra de un contenido va a su ficha. Un id puntual no aparece en un script ni en config: si el juego lo necesita, la referencia va en un recurso de datos.
+
+El vocabulario compartido se nombra una vez en `config/` como constante. Las fichas usan ese valor.

@@ -1,0 +1,25 @@
+---
+description: Principios SOLID obligatorios en el juego
+alwaysApply: true
+---
+
+# Sólido
+
+Cada script tiene una sola razón para cambiar. Lo que pinta no calcula. Lo que calcula no pinta. Lo que guarda no sortea. Lo que sortea no dibuja.
+
+Abierto a extender, cerrado a modificar. Un caso nuevo (enemigo, arma, habilidad, misión, efecto, forma de lanzar) es un archivo nuevo, una ficha o una línea en un registro. No se agrega un `if` a una regla que ya anda.
+
+Quien extiende una base cumple lo que la base promete. Cambia el punto pensado para cambiar. No rompe lo común.
+
+Los módulos exponen pocas funciones. La pantalla pide solo lo que usa. Una ayuda sin estado es `static` en `shared/`.
+
+La dependencia va hacia señales y datos, no hacia quien las usa. La partida emite (`damaged`, `leveled`, `loot_opened`). La interfaz y el sonido escuchan. Ningún módulo de la partida llama a un reproductor ni abre una ventana.
+
+```gdscript
+# Mal: el combate conoce la pantalla y el sonido.
+label.text = str(damage)
+sfx.play()
+
+# Bien: el combate avisa. Otros escuchan.
+damaged.emit(damage, critical)
+```

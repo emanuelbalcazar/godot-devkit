@@ -1,0 +1,10 @@
+---
+description: El agente deja el nodo y el recurso ya configurados. La persona no recorta cada imagen.
+alwaysApply: true
+---
+
+# Nodos listos
+
+Un dibujo que necesita recorte, cuadros o tamaño de celda queda en un recurso y en un nodo ya configurados. La persona lo instancia, lo pinta o le escribe el comportamiento. No se le pide que configure cada imagen.
+
+El nombre del nodo y del recurso dice el tipo. No un nombre del conjunto.
