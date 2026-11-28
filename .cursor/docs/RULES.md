@@ -36,14 +36,19 @@ El líder está en [`.cursor/agents/leader.md`](../agents/leader.md). Los script
 | [designer](../agents/designer.md) | Lo asienta en el nodo que ya colocó quien programa |
 | [qa](../agents/qa.md) | Corre las pruebas y mira la pantalla |
 
-Comandos, en cualquier juego. No escriben scripts.
+Comandos, en cualquier juego. No escriben la lógica. `/format` acomoda el texto del script solo si `gdformat` está.
 
 | Comando | Hace |
 |---|---|
 | `/start` | Prepara la base de carpetas, la documentación y las herramientas de un proyecto que Godot ya creó |
 | `/commit` | Arma el commit del staging y lo copia al portapapeles |
 | `/test` | Corre las pruebas headless |
-| `/sheets` | Revisa que cada `res://` exista |
+| `/sheets` | Revisa que cada `res://` exista y que `.tscn` y `.tres` vayan sin BOM |
+| `/catalog` | Lista un nombre que una ficha cita y no existe |
+| `/signals` | Lista señales sin oyente y conexiones a una señal que ya no está |
+| `/actions` | Compara el mapa de entrada con lo que leen los scripts |
+| `/names` | Lista carpetas, archivos e identificadores que no están en inglés |
+| `/format` | Lista errores y avisos de GDScript, constantes fuera de `CONSTANT_CASE` y tipos que faltan. Formatea si `gdformat` está |
 | `/references` | Lista quién cita una ruta que se movió |
 | `/uid` | Lista `.uid` que faltan o quedaron solos |
 | `/import` | Importa el proyecto para que una clase nueva exista |
