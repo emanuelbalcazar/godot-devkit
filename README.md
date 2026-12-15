@@ -16,10 +16,12 @@ El contenido es un `.tres`. La regla es un script. La forma es una escena. Un co
 
 El repo es un plugin. Con alcance de usuario se instala una vez y queda en el IDE para todos los proyectos. Trae las reglas, los skills y los agentes. No copia archivos dentro del juego.
 
-1. En Cursor: Customize → Plugins → Add → From GitHub Repository.
-2. Pegá `https://github.com/emanuelbalcazar/godot-devkit`, elegí alcance **Usuario** e instalá `godot-devkit`.
+1. En Cursor: Customize → Plugins → Add marketplace → From GitHub Repository.
+2. Pegá `https://github.com/emanuelbalcazar/godot-devkit`. Eso trae el catálogo, no instala el plugin.
+3. En ese catálogo, instalá `godot-devkit` con alcance **Usuario**.
+4. **Developer: Reload Window**.
 
-Para un solo juego, el mismo import con alcance de proyecto.
+Para un solo juego, el mismo install con alcance de proyecto.
 
 Las reglas llegan en Always. En un repo que no es un juego de Godot, apagalas desde Customize.
 

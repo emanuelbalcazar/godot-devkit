@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "godot-devkit",
-      "source": ".",
+      "source": "./godot-devkit",
       "description": "Reglas, skills y agentes para cualquier juego en Godot 4."
     }
   ]
