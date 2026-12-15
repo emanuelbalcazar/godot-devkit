@@ -1,8 +1,8 @@
 # Plugin de desarrollo de videojuegos
 
-Reglas generales para armar cualquier juego en Godot 4. No son de un título. Viven en `.cursor/docs/`, junto con la arquitectura. `/start` no las vuelve a copiar. El `docs/` de cada juego es solo de ese título.
+Reglas generales para armar cualquier juego en Godot 4. No son de un título. Están en el plugin, en `.cursor/rules/`. Esta hoja y la arquitectura viven en `.cursor/docs/` de este repo. El `docs/` de cada juego es solo de ese título.
 
-Cada juego tiene, en su carpeta, lo que es solo suyo: `docs/design/DECISIONS.md`, `docs/design/LOG.md` y las reglas de `.cursor/rules/game/`. Otro juego no las hereda. `/start` crea la documentación vacía si falta y no la pisa si ya está. `.cursor/` no se versiona: ni la copia del plugin ni las reglas del título.
+Cada juego tiene, en su carpeta, lo que es solo suyo: `docs/design/DECISIONS.md`, `docs/design/LOG.md` y las reglas de `.cursor/rules/game/`. Otro juego no las hereda. `/base` crea la documentación vacía si falta y no la pisa si ya está. Las reglas de `.cursor/rules/game/` se versionan con el juego. El plugin no se copia ahí.
 
 Las reglas de `.cursor/rules/` son del plugin. Valen para cualquier juego. No nombran un título, un personaje ni una escena de un juego.
 
@@ -25,7 +25,7 @@ El contenido es un `.tres`. La regla es un script. La forma es una escena. Un co
 | [commits](../rules/commits.mdc) | `/commit` copia el comando. Nadie lo ejecuta |
 | [leader](../rules/leader.mdc) | Cada charla usa un agente. Cada uno hace su parte y no la del otro |
 
-`project.godot` lo crea Godot. `install.cmd` recibe la carpeta donde buscar, recorre sus subcarpetas y copia el plugin en cada juego. No crea `project.godot`. `/start` exige que el proyecto y el plugin ya estén. Crea la base de carpetas, el README, la documentación que falte y el runner de pruebas. No pisa lo que ya está y no reinstala el plugin. Las decisiones y la bitácora se escriben en ese juego.
+`project.godot` lo crea Godot. El plugin se instala en Cursor y no se copia dentro del juego. `/base` exige que el proyecto ya esté. Crea la base de carpetas, el README, la documentación que falte y el runner de pruebas. No pisa lo que ya está. Las decisiones y la bitácora se escriben en ese juego.
 
 El líder está en [`.cursor/agents/leader.md`](../agents/leader.md). Los scripts los escribe quien programa. El paso en curso está en la bitácora del juego, no en el plugin.
 
@@ -41,7 +41,7 @@ Comandos, en cualquier juego. No escriben la lógica. `/format` acomoda el texto
 
 | Comando | Hace |
 |---|---|
-| `/start` | Prepara la base de carpetas, la documentación y las herramientas de un proyecto que Godot ya creó |
+| `/base` | Prepara la base de carpetas, la documentación y el runner de pruebas de un proyecto que Godot ya creó |
 | `/commit` | Arma el commit del staging y lo copia al portapapeles |
 | `/test` | Corre las pruebas headless |
 | `/sheets` | Revisa que cada `res://` exista y que `.tscn` y `.tres` vayan sin BOM |

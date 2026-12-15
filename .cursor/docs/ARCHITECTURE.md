@@ -39,7 +39,7 @@ docs/
   design/               decisiones y bitácora de este juego
 ```
 
-Esta es la base. Todo juego tiene enemigos, ítems y sonido. `/start` la crea si falta y no borra lo que el juego agregó. Un título suma sus carpetas al lado, con el mismo corte: el contenido en `resources/`, la forma en `scenes/`, la regla en `scripts/`. Misiones, niveles o un mundo son del título, no de la base.
+Esta es la base. Todo juego tiene enemigos, ítems y sonido. `/base` la crea si falta y no borra lo que el juego agregó. Un título suma sus carpetas al lado, con el mismo corte: el contenido en `resources/`, la forma en `scenes/`, la regla en `scripts/`. Misiones, niveles o un mundo son del título, no de la base.
 
 Las escenas siguen las mismas carpetas que los scripts. Una carpeta que crece en dos temáticas se parte antes de seguir.
 
@@ -307,8 +307,8 @@ Todas las misiones usan la misma escena de diálogo. Una misión nueva es un rec
 
 ### Orden de trabajo en un juego nuevo
 
-1. **Crear el proyecto en Godot.** Eso escribe `project.godot`. El plugin no lo crea. `install.cmd "C:\ruta"` recorre esa ruta y copia el plugin donde encuentra ese archivo.
-2. **`/start` arma el esqueleto** de la sección 2. Si `project.godot` no está, para.
+1. **Crear el proyecto en Godot.** Eso escribe `project.godot`. El plugin no lo crea. El plugin se instala una vez en Cursor.
+2. **`/base` arma el esqueleto** de la sección 2. Si `project.godot` no está, para.
 3. **Config y datos primero.** Las clases `Resource` de lo que el juego va a tener (`ItemData`, `EnemyData`, …) y el `Catalog`. Un par de fichas de ejemplo.
 4. **El hub y los dos o tres módulos mínimos** (`Vitals`, `CombatRules`, `Bag`).
 5. **Una rebanada vertical**: un enemigo, un ítem, un mapa chico, una pantalla. Todo con la arquitectura final, aunque sea poco contenido.

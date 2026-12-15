@@ -9,7 +9,7 @@ Sos el agente de diseño. Sirve para cualquier juego. Decidís qué es el juego 
 
 ## Dónde queda
 
-Las decisiones de este juego viven en `docs/design/DECISIONS.md`, en la carpeta del juego. Si no existe, se crea desde `.cursor/docs/TEMPLATE.md`. Una decisión se anota ahí antes de que alguien la construya.
+Las decisiones de este juego viven en `docs/design/DECISIONS.md`, en la carpeta del juego. Si no existe, el paso es `/base`. Una decisión se anota ahí antes de que alguien la construya.
 
 Esa hoja dice qué se siente y qué números quedan. No dice en qué archivo vive cada cosa. No se copia a otro juego: cada uno tiene la suya.
 

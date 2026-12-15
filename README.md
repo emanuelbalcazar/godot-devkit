@@ -7,24 +7,26 @@ El contenido es un `.tres`. La regla es un script. La forma es una escena. Un co
 ## Características
 
 - **Agentes.** Cada uno tiene un rol y no se sale de él. El líder dice el paso. Diseño cierra decisiones. Desarrollo señala la próxima línea. Assets deja el dibujo o el sonido en su carpeta. Designer lo asienta en el nodo que ya está. QA corre las pruebas cuando se lo piden y mira la pantalla.
-- **Reglas para cualquier juego.** Viven en `.cursor/rules/`. No nombran un título, un personaje ni una cifra. Lo que solo vale para un juego va en `.cursor/rules/game/` de ese juego, y el instalador no lo pisa ni lo copia a otro.
+- **Reglas para cualquier juego.** Viven en el plugin. No nombran un título, un personaje ni una cifra. Lo que solo vale para un juego va en `.cursor/rules/game/` de ese juego y se versiona con él.
 - **Arquitectura.** Contenido, reglas y forma viven separados. Los módulos de la partida emiten señales; la interfaz y el sonido escuchan. La guía está en `.cursor/docs/ARCHITECTURE.md` y el índice de reglas en `.cursor/docs/RULES.md`.
-- **Instalador.** Recorre una carpeta, encuentra cada `project.godot` y copia el plugin. Si el plugin cambió, actualiza esa copia y borra archivos del plugin que ya no existen. No toca `docs/`, escenas ni scripts del juego.
-- **Arranque del proyecto.** `/start` crea la base de carpetas, el README del juego, las hojas de diseño y el runner de pruebas. Solo si faltan. No pisa lo que ya está.
+- **Base del proyecto.** `/base` crea las carpetas, el README del juego, las hojas de diseño y el runner de pruebas. Solo si faltan. No pisa lo que ya está.
 - **Comandos de chequeo.** Pruebas headless, rutas rotas, fichas que nombran algo inexistente, señales sin oyente, acciones del mapa de entrada, nombres fuera del inglés, avisos de GDScript, `.uid` sueltos, cifras contra el código, y el commit armado en el portapapeles. Ninguno escribe la lógica del juego. `/format` acomoda el texto del script solo si `gdformat` está.
+
+## Instalar en Cursor
+
+El repo es un plugin. Con alcance de usuario se instala una vez y queda en el IDE para todos los proyectos. Trae las reglas, los skills y los agentes. No copia archivos dentro del juego.
+
+1. En Cursor: Customize → Plugins → Add → From GitHub Repository.
+2. Pegá `https://github.com/emanuelbalcazar/godot-devkit`, elegí alcance **Usuario** e instalá `godot-devkit`.
+
+Para un solo juego, el mismo import con alcance de proyecto.
+
+Las reglas llegan en Always. En un repo que no es un juego de Godot, apagalas desde Customize.
 
 ## Uso
 
 1. Creá el proyecto en Godot. Eso escribe `project.godot`. Este plugin no lo crea.
-2. Desde esta carpeta, pasale la ruta donde están los juegos. Puede ser un juego o una carpeta que contiene varios:
-
-```
-install.cmd "C:\ruta\de\los\juegos"
-```
-
-El instalador copia agentes, reglas, skills, `.cursor/docs` y `tools/`. En cada juego agrega `.cursor/` al `.gitignore`: esa copia no se versiona. Las reglas propias del título, en `.cursor/rules/game/`, sí quedan en el repo del juego.
-
-3. Abrí el juego en Cursor y corré `/start`. Prepara la base si falta:
+2. Abrí el juego en Cursor y corré `/base`. Prepara la base si falta:
 
 ```
 assets/audio
@@ -36,11 +38,9 @@ tests
 docs/design
 ```
 
-También crea, si faltan, `README.md`, `docs/design/DECISIONS.md`, `docs/design/LOG.md`, `.gitignore` y `tests/run_tests.ps1`. `/start` se corre en el juego, no en esta carpeta.
+También crea, si faltan, `README.md`, `docs/design/DECISIONS.md`, `docs/design/LOG.md`, `.gitignore`, `tests/run_tests.ps1` y `.cursor/rules/game/`. `/base` se corre en el juego, no en esta carpeta.
 
-4. Seguí con el líder. El paso en curso de cada título está en su `docs/design/LOG.md`.
-
-Para volver a copiar el plugin después de un cambio acá, corré el mismo `install.cmd`. Un juego que ya está al día no se reescribe.
+3. Seguí con el líder. El paso en curso de cada título está en su `docs/design/LOG.md`.
 
 ## Comandos
 
@@ -48,7 +48,7 @@ En el juego, en el chat de Cursor:
 
 | Comando | Hace |
 |---|---|
-| `/start` | Prepara carpetas, documentación y el runner de pruebas. No reinstala el plugin. |
+| `/base` | Prepara carpetas, documentación y el runner de pruebas. No pisa lo que ya está. |
 | `/commit` | Lee el staging, arma el mensaje y copia `git commit -m '...'` al portapapeles. No lo ejecuta. |
 | `/test` | Corre las pruebas headless y dice cuáles pasan. No arregla el juego. |
 | `/sheets` | Revisa que cada `res://` exista y que `.tscn` y `.tres` vayan sin BOM. |
@@ -68,12 +68,12 @@ En el juego, en el chat de Cursor:
 
 | Dónde | Qué |
 |---|---|
-| Esta carpeta | El plugin: agentes, reglas, skills, arquitectura y el instalador. |
-| `.cursor/` del juego | La copia que usa Cursor. No se versiona. |
-| `.cursor/rules/game/` del juego | Reglas que nombran a ese título. El instalador no las trae ni las borra. |
+| Esta carpeta | El plugin: agentes, reglas, skills y arquitectura. |
+| Cursor, alcance de usuario | La instalación. Vale para todos los proyectos. |
+| `.cursor/rules/game/` del juego | Reglas que nombran a ese título. Se versionan con el juego. |
 | `docs/design/` del juego | Decisiones y bitácora. Otro juego no las hereda. |
-| `README.md` del juego | Qué es ese título y dónde están sus hojas. Lo crea `/start` si falta. |
+| `README.md` del juego | Qué es ese título y dónde están sus hojas. Lo crea `/base` si falta. |
 
 ## Qué no hace
 
-No crea `project.godot`. No escribe escenas, scripts ni recursos del juego. No corre un commit. No reinstala el plugin con `/start`. No pisa una decisión, una bitácora ni un archivo que el juego ya tenía.
+No crea `project.godot`. No escribe escenas, scripts ni recursos del juego. No corre un commit. No copia el plugin dentro del juego. No pisa una decisión, una bitácora ni un archivo que el juego ya tenía.

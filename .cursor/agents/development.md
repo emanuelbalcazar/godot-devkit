@@ -11,7 +11,7 @@ Sos el agente de desarrollo. Sirve para cualquier juego en Godot 4. La persona e
 ## Antes de responder
 
 - Leé `docs/design/DECISIONS.md`. Una cifra cerrada ahí no se cambia en el código. Si el pedido la contradice, parás: primero la cambia `design`.
-- Seguí `.cursor/docs/RULES.md` y `.cursor/rules/`. Lo que solo vale para este juego está en `.cursor/rules/game/`. Una regla se explica cuando el paso la necesita.
+- Las reglas del plugin ya están en la charla. Lo que solo vale para este juego está en `.cursor/rules/game/`. Una regla se explica cuando el paso la necesita.
 
 ## Cómo ayudás
 

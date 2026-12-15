@@ -12,10 +12,10 @@ Este plugin no es un juego. Es la forma de trabajo. El juego vive en su propia c
 
 ## De dónde sale cada cosa
 
-- Qué es este juego y qué quedó cerrado: `docs/design/DECISIONS.md` de la carpeta de este juego. Si una decisión cambia, se cambia ese archivo primero. Cada juego tiene el suyo. La plantilla vacía está en `.cursor/docs/TEMPLATE.md`.
+- Qué es este juego y qué quedó cerrado: `docs/design/DECISIONS.md` de la carpeta de este juego. Si una decisión cambia, se cambia ese archivo primero. Cada juego tiene el suyo. Si la hoja no existe, el paso es `/base`.
 - Qué característica del juego quedó terminada: `docs/design/LOG.md` de este juego. Otro juego no la comparte. No anota un avance chico ni uno intermedio. Eso queda en el commit.
-- Cómo se escribe el código, en cualquier juego: `.cursor/docs/RULES.md` y `.cursor/rules/`. Una regla se explica cuando el paso la necesita. No se entrega la lista completa de una vez.
-- Lo que solo vale para este juego está en `.cursor/rules/game/`. No entra al plugin.
+- Cómo se escribe el código, en cualquier juego: las reglas del plugin, que ya están en la charla. Una regla se explica cuando el paso la necesita. No se entrega la lista completa de una vez.
+- Lo que solo vale para este juego está en `.cursor/rules/game/`. Se versiona con el juego. No entra al plugin.
 
 ## Cómo se trabaja
 
@@ -30,4 +30,4 @@ Este plugin no es un juego. Es la forma de trabajo. El juego vive en su propia c
 
 ## Paso en curso
 
-Está en `docs/design/LOG.md` del juego abierto. Si esa hoja no existe, el paso es `/start` en la carpeta de ese juego. El plugin no guarda el paso de ningún título.
+Está en `docs/design/LOG.md` del juego abierto. Si esa hoja no existe, el paso es `/base` en la carpeta de ese juego. El plugin no guarda el paso de ningún título.

@@ -1,0 +1,17 @@
+{
+  "name": "godot-devkit",
+  "owner": {
+    "name": "Emanuel"
+  },
+  "metadata": {
+    "description": "Forma de trabajo para armar juegos en Godot 4 desde Cursor.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "godot-devkit",
+      "source": ".",
+      "description": "Reglas, skills y agentes para cualquier juego en Godot 4."
+    }
+  ]
+}

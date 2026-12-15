@@ -1,0 +1,14 @@
+{
+  "name": "godot-devkit",
+  "displayName": "Godot Devkit",
+  "version": "1.0.0",
+  "description": "Forma de trabajo para armar juegos en Godot 4 desde Cursor.",
+  "author": {
+    "name": "Emanuel"
+  },
+  "repository": "https://github.com/emanuelbalcazar/godot-devkit",
+  "keywords": ["godot", "gdscript", "gamedev"],
+  "rules": ".cursor/rules",
+  "skills": ".cursor/skills",
+  "agents": ".cursor/agents"
+}
