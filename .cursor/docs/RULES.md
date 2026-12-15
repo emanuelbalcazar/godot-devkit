@@ -48,15 +48,12 @@ Comandos, en cualquier juego. No escriben la lógica. `/format` acomoda el texto
 | `/catalog` | Lista un nombre que una ficha cita y no existe |
 | `/signals` | Lista señales sin oyente y conexiones a una señal que ya no está |
 | `/actions` | Compara el mapa de entrada con lo que leen los scripts |
-| `/names` | Lista carpetas, archivos e identificadores que no están en inglés |
 | `/format` | Lista errores y avisos de GDScript, constantes fuera de `CONSTANT_CASE` y tipos que faltan. Formatea si `gdformat` está |
-| `/references` | Lista quién cita una ruta que se movió |
-| `/uid` | Lista `.uid` que faltan o quedaron solos |
-| `/import` | Importa el proyecto para que una clase nueva exista |
 | `/numbers` | Contrasta una cifra cerrada con el código |
 | `/capture` | Corre `tools/capture.gd` y guarda la escena principal en `docs/captures/` |
 | `/devlog` | Sube la compilación, actualiza las novedades y genera el póster |
 | `/help` | Lee los skills del plugin y lista los comandos |
 | `/version` | Imprime la versión del kit y el resumen de esa versión |
+| `/caveman` | Acorta las respuestas del chat hasta que digan normal o basta |
 
 La hoja en blanco de un juego es [TEMPLATE.md](TEMPLATE.md). La bitácora en blanco es [TEMPLATE-LOG.md](TEMPLATE-LOG.md). Lo que ya es de un título vive en `docs/` de ese juego.

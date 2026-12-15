@@ -23,3 +23,4 @@ Godot marca el error de parseo y, si el proyecto lo tiene activo, el aviso del e
 5. Si `gdlint` está en el PATH, corré `gdlint` sobre los `.gd` y sumá su salida. Si no está, el paso 4 alcanza.
 6. El informe es esa lista. No renombres una constante ni le pongas el tipo: lo escribe quien programa, y actualiza quien la usa.
 7. El formato lo hace `gdformat`, si está en el PATH: corré `gdformat` sobre los `.gd` del proyecto, sin `.godot/`. Si no está, no reescribas los scripts a mano. Decí que falta `gdformat` (`pip install "gdtoolkit==4.*"`) y dejá el informe del chequeo.
+8. Cada aviso en su renglón, con archivo y línea, y una línea en blanco entre uno y otro. No uses lista de markdown. El texto del aviso se copia tal cual. Si no hay nada, una línea: sano.

@@ -98,5 +98,5 @@ docs/captures/*.png
 | `shared/tools/capture.gd` | `tools/capture.gd` |
 
 7. En cada carpeta de la lista que haya quedado vacía, creá `.gitkeep`. Si ya tiene algo, no.
-8. Decí qué creó y qué ya estaba.
+8. Decí qué creó y qué ya estaba. Un archivo por renglón, con una línea en blanco entre uno y otro. No uses lista de markdown.
 9. El paso que sigue lo marca el líder: un nodo 2D vacío como escena principal, F5, ventana vacía.

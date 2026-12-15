@@ -43,4 +43,4 @@ Godot --path . -s res://tools/devlog.gd
 
 Usá la consola de Godot 4 del proyecto. La imagen sale en `docs/devlog/` y no se sube a git.
 
-Mirá el póster. Nada cortado, nada pegado. En el chat decí la línea `v… · build …` y la ruta del archivo.
+Mirá el póster. Nada cortado, nada pegado. En el chat, dos renglones con una línea en blanco entre ellos: `v… · build …` y la ruta del archivo. No uses lista de markdown.

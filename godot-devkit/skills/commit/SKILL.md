@@ -46,4 +46,4 @@ Si el mensaje tiene un apóstrofo, duplicarlo (`no''s`).
 Set-Clipboard -Value "git commit -m 'feat: mensaje'"
 ```
 
-8. En el chat, mostrá la misma línea en un bloque de código y decí que ya está en el portapapeles. Si propusiste varios commits, mostrálos y no copies ninguno.
+8. En el chat, mostrá la misma línea en un bloque de código y una línea: está en el portapapeles. Si propusiste varios commits, uno por renglón con una línea en blanco entre ellos, y no copies ninguno. No uses lista de markdown.
