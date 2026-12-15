@@ -56,5 +56,7 @@ Comandos, en cualquier juego. No escriben la lógica. `/format` acomoda el texto
 | `/numbers` | Contrasta una cifra cerrada con el código |
 | `/capture` | Corre `tools/capture.gd` y guarda la escena principal en `docs/captures/` |
 | `/devlog` | Sube la compilación, actualiza las novedades y genera el póster |
+| `/help` | Lee los skills del plugin y lista los comandos |
+| `/version` | Imprime la versión del kit y el resumen de esa versión |
 
 La hoja en blanco de un juego es [TEMPLATE.md](TEMPLATE.md). La bitácora en blanco es [TEMPLATE-LOG.md](TEMPLATE-LOG.md). Lo que ya es de un título vive en `docs/` de ese juego.

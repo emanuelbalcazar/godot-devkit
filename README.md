@@ -76,6 +76,8 @@ En el juego, en el chat de Cursor:
 | `/numbers` | Cuando una cifra de diseño tiene que coincidir con el código. | Contrasta el número cerrado en `docs/design/DECISIONS.md` con lo que hace el código, en un caso conocido. |
 | `/capture` | Para mirar la escena principal sin dejar el juego abierto. | Corre `tools/capture.gd` con ventana y guarda la imagen en `docs/captures/`. |
 | `/devlog` | Al cerrar una versión que se nota al jugar. | Sube el build en `scripts/config/version.gd`, escribe las novedades y genera el póster en `docs/devlog/`. |
+| `/help` | Cuando no sabés qué comando usar. | Lee los skills del plugin y lista cada comando con para qué sirve. |
+| `/version` | Para saber qué kit está cargado y qué trajo esa versión. | Imprime la versión del plugin y el resumen de `CHANGELOG.md`. |
 
 ## Qué queda en cada lado
 
