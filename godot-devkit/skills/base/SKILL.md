@@ -1,20 +1,21 @@
 ---
 name: base
 description: >-
-  Prepara la base de carpetas, la documentación y el runner de pruebas de un
-  proyecto que Godot ya creó. No crea project.godot y no pisa lo que ya está.
+  Prepara la base de carpetas, la documentación y los scripts de prueba,
+  versión, devlog y captura de un proyecto que Godot ya creó. Copia esos
+  scripts del plugin si faltan. No crea project.godot y no pisa lo que ya está.
   Se usa con /base.
 disable-model-invocation: true
 ---
 
 # Base
 
-Deja el proyecto listo para programar. No crea escenas ni scripts del juego. No copia el plugin: las reglas, los skills y los agentes ya están en Cursor.
+Deja el proyecto listo para programar. No crea escenas ni la lógica del juego. No copia el plugin: las reglas, los skills y los agentes ya están en Cursor. Los scripts de prueba, versión, devlog y captura ya están en el plugin: se copian si faltan y no se reescriben.
 
 1. Si en esta carpeta está `.cursor-plugin/plugin.json`, pará. `/base` se corre en el juego.
 2. Si falta `project.godot`, o el archivo no tiene `config_version`, pará y decilo. No lo crees. Lo crea Godot.
 3. El nombre del juego sale de `config/name="..."` en `project.godot`. Si no está, es el nombre de la carpeta.
-4. Creá estas carpetas solo si faltan: `assets/audio`, `resources/enemies`, `resources/items`, `scenes/enemies`, `scenes/player`, `scenes/ui`, `scripts/autoload`, `scripts/config`, `scripts/data`, `scripts/game`, `scripts/enemies`, `scripts/player`, `scripts/shared`, `scripts/ui`, `scripts/audio`, `tests`, `docs/design`, `.cursor/rules/game`.
+4. Creá estas carpetas solo si faltan: `assets/audio`, `resources/enemies`, `resources/items`, `scenes/enemies`, `scenes/player`, `scenes/ui`, `scripts/autoload`, `scripts/config`, `scripts/data`, `scripts/game`, `scripts/enemies`, `scripts/player`, `scripts/shared`, `scripts/ui`, `scripts/audio`, `tests`, `tools`, `docs/design`, `.cursor/rules/game`.
 5. Si el archivo ya estaba, no se toca. Una carpeta que el juego sumó (`levels`, `quests`, `world`) se queda. Escribí en UTF-8 sin BOM.
 
 `README.md`, con `{{NOMBRE}}` reemplazado:
@@ -81,53 +82,21 @@ export_presets.cfg
 
 .DS_Store
 Thumbs.db
+
+docs/devlog/*.png
+docs/captures/*.png
 ```
 
-`tests/run_tests.ps1`:
+6. Los scripts viven en el plugin, en `shared/`, con la misma ruta que van a tener en el juego. Copiá el archivo tal cual. No lo reescribas. Si el destino ya existe, no se toca.
 
-```powershell
-# Corre cada tests/test_*.gd sin ventana.
-# Godot se toma de -Godot, de GODOT_BIN, de GODOT, o del PATH.
-param(
-	[string]$Godot = ""
-)
+| En el plugin | En el juego |
+|---|---|
+| `shared/tests/run_tests.ps1` | `tests/run_tests.ps1` |
+| `shared/scripts/config/version.gd` | `scripts/config/version.gd` |
+| `shared/scripts/shared/version.gd` | `scripts/shared/version.gd` |
+| `shared/tools/devlog.gd` | `tools/devlog.gd` |
+| `shared/tools/capture.gd` | `tools/capture.gd` |
 
-$ErrorActionPreference = "Stop"
-$root = Split-Path -Parent $PSScriptRoot
-
-if (-not $Godot) { $Godot = $env:GODOT_BIN }
-if (-not $Godot) { $Godot = $env:GODOT }
-if (-not $Godot) {
-	$cmd = Get-Command godot, godot_console -ErrorAction SilentlyContinue | Select-Object -First 1
-	if ($cmd) { $Godot = $cmd.Source }
-}
-if (-not $Godot) {
-	Write-Host "No encuentro Godot. Definí GODOT_BIN o GODOT."
-	exit 2
-}
-
-$tests = @(Get-ChildItem -LiteralPath (Join-Path $root "tests") -Filter "test_*.gd" -File -ErrorAction SilentlyContinue)
-if ($tests.Count -eq 0) {
-	Write-Host "No hay tests/test_*.gd"
-	exit 0
-}
-
-$fallo = $false
-foreach ($test in $tests) {
-	Write-Host "PRUEBA $($test.Name)"
-	$salida = & $Godot --headless --path $root --script "res://tests/$($test.Name)" 2>&1 | Out-String
-	Write-Host $salida
-	if ($salida -match "SCRIPT ERROR|Parse Error|(?m)^FAIL" -or $salida -notmatch "RESULT OK") {
-		Write-Host "FALLO $($test.Name)"
-		$fallo = $true
-	}
-}
-
-if ($fallo) { exit 1 }
-Write-Host "RESULT OK"
-exit 0
-```
-
-6. En cada carpeta de la lista que haya quedado vacía, creá `.gitkeep`. Si ya tiene algo, no.
-7. Decí qué creó y qué ya estaba.
-8. El paso que sigue lo marca el líder: un nodo 2D vacío como escena principal, F5, ventana vacía.
+7. En cada carpeta de la lista que haya quedado vacía, creá `.gitkeep`. Si ya tiene algo, no.
+8. Decí qué creó y qué ya estaba.
+9. El paso que sigue lo marca el líder: un nodo 2D vacío como escena principal, F5, ventana vacía.

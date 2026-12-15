@@ -2,7 +2,8 @@
 name: devlog
 description: >-
   Sube la compilación en scripts/config/version.gd, actualiza las novedades
-  del póster y genera la imagen del devlog. Se usa con /devlog. No commitea.
+  del póster y genera la imagen del devlog. Si faltan los scripts, los copia
+  del plugin. Se usa con /devlog. No commitea.
 disable-model-invocation: true
 ---
 
@@ -12,7 +13,7 @@ Sube el número en el único lugar y genera el póster. No corre `git commit` ni
 
 ## Si falta la herramienta
 
-Si no están `scripts/config/version.gd` y `tools/devlog.gd`, decilo y pará. No los crees.
+Si falta `scripts/config/version.gd`, `scripts/shared/version.gd` o `tools/devlog.gd`, copiá el archivo del plugin, tal cual, desde `shared/` con la misma ruta. No escribas un generador nuevo. Si el archivo ya está, no lo reemplaces: solo se editan `SEMVER`, `BUILD` y `ENTRIES`.
 
 ## Versión
 

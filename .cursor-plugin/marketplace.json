@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Forma de trabajo para armar juegos en Godot 4 desde Cursor.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {

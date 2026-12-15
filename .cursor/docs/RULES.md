@@ -41,7 +41,7 @@ Comandos, en cualquier juego. No escriben la lógica. `/format` acomoda el texto
 
 | Comando | Hace |
 |---|---|
-| `/base` | Prepara la base de carpetas, la documentación y el runner de pruebas de un proyecto que Godot ya creó |
+| `/base` | Prepara carpetas, documentación y copia los scripts de prueba, versión, devlog y captura si faltan |
 | `/commit` | Arma el commit del staging y lo copia al portapapeles |
 | `/test` | Corre las pruebas headless |
 | `/sheets` | Revisa que cada `res://` exista y que `.tscn` y `.tres` vayan sin BOM |
@@ -54,7 +54,7 @@ Comandos, en cualquier juego. No escriben la lógica. `/format` acomoda el texto
 | `/uid` | Lista `.uid` que faltan o quedaron solos |
 | `/import` | Importa el proyecto para que una clase nueva exista |
 | `/numbers` | Contrasta una cifra cerrada con el código |
-| `/capture` | Saca capturas si el juego ya tiene ese script |
+| `/capture` | Corre `tools/capture.gd` y guarda la escena principal en `docs/captures/` |
 | `/devlog` | Sube la compilación, actualiza las novedades y genera el póster |
 
 La hoja en blanco de un juego es [TEMPLATE.md](TEMPLATE.md). La bitácora en blanco es [TEMPLATE-LOG.md](TEMPLATE-LOG.md). Lo que ya es de un título vive en `docs/` de ese juego.

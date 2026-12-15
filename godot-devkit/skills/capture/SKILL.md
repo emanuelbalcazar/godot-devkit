@@ -1,8 +1,9 @@
 ---
 name: capture
 description: >-
-  Saca capturas del juego con ventana, si el proyecto ya tiene un script de
-  captura. Se usa con /capture. No crea ese script.
+  Saca una captura de la escena principal con ventana y la guarda en
+  docs/captures/. Si falta tools/capture.gd, lo copia del plugin. Se usa con
+  /capture.
 disable-model-invocation: true
 ---
 
@@ -10,7 +11,7 @@ disable-model-invocation: true
 
 Una captura con `--headless` sale vacía. Hace falta ventana.
 
-1. Si el juego tiene un script de captura, corrélo con Godot sin `--headless`, como indica ese archivo.
-2. Las imágenes quedan donde ese script las escribe. Decí la carpeta y qué salió.
-3. Si el juego no tiene script de captura, decilo y parás. No lo escribas. La persona coloca la escena y el script.
+1. Si falta `tools/capture.gd`, copiá `shared/tools/capture.gd` del plugin, tal cual. No escribas otro script. Si el juego ya tiene el suyo, usá ese.
+2. Corré `Godot --path . -s res://tools/capture.gd` sin `--headless`. Hace falta escena principal en el proyecto.
+3. La imagen queda en `docs/captures/`. Decí la ruta y qué salió.
 4. No mires solo el archivo: si hay pantalla, mirala. Nada cortado, nada pegado.
