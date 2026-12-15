@@ -1,12 +1,12 @@
 # Godot Devkit
 
-Forma de trabajo para armar cualquier juego en Godot 4 desde Cursor. Trae agentes, reglas, una arquitectura y comandos. No es un juego y no escribe el código del título: eso lo escribe quien programa, en la carpeta de ese juego.
+Forma de trabajo para armar cualquier juego en Godot 4 desde Cursor. Trae agentes, reglas, una arquitectura y comandos. Quien programa dirige el juego y escribe el comportamiento. Los agentes facilitan el paso y siguen las reglas del plugin, que son los principios de código.
 
 El contenido es un `.tres`. La regla es un script. La forma es una escena. Un contenido nuevo no toca código que ya anda.
 
 ## Características
 
-- **Agentes.** Cada uno tiene un rol y no se sale de él. El líder dice el paso. Diseño cierra decisiones. Desarrollo señala la próxima línea. Assets deja el dibujo o el sonido en su carpeta. Designer lo asienta en el nodo que ya está. QA corre las pruebas cuando se lo piden y mira la pantalla.
+- **Agentes.** Cada uno tiene un rol y no se sale de él. El líder dice el paso y a qué agente abrir. Diseño cierra decisiones. Scenes arma la escena y deja las funciones en `pass`. Desarrollo señala la próxima línea, que escribe quien programa. Assets importa dibujos y sonidos desde el directorio que le pasan, o desde donde le pidieron buscar, y los deja listos. Si el nodo ya está, los asienta. QA corre las pruebas cuando se lo piden y mira la pantalla.
 - **Reglas para cualquier juego.** Viven en el plugin. No nombran un título, un personaje ni una cifra. Lo que solo vale para un juego va en `.cursor/rules/game/` de ese juego y se versiona con él.
 - **Arquitectura.** Contenido, reglas y forma viven separados. Los módulos de la partida emiten señales; la interfaz y el sonido escuchan. La guía está en `.cursor/docs/ARCHITECTURE.md` y el índice de reglas en `.cursor/docs/RULES.md`.
 - **Base del proyecto.** `/base` crea las carpetas, el README del juego, las hojas de diseño y copia los scripts de prueba, versión, devlog y captura. Solo si faltan. No pisa lo que ya está.

@@ -7,7 +7,7 @@ alwaysApply: true
 
 Un dibujo que necesita recorte, cuadros o tamaño de celda queda listo, para que la persona no configure cada imagen.
 
-El recurso ya trae el recorte, los cuadros y el tamaño de celda. El nodo ya está configurado. La persona lo instancia, lo pinta o le escribe el comportamiento.
+El recurso ya trae el recorte, los cuadros y el tamaño de celda. El nodo ya está configurado en la escena. Quien programa le escribe el comportamiento.
 
 El nombre del nodo y del recurso dice el tipo. No un nombre del conjunto.
 

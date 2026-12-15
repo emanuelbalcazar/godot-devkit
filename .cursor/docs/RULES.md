@@ -32,9 +32,9 @@ El líder está en [`godot-devkit/agents/leader.md`](../../godot-devkit/agents/l
 | Agente | Hace |
 |---|---|
 | [design](../../godot-devkit/agents/design.md) | Cierra las decisiones en `docs/design/DECISIONS.md` |
+| [scenes](../../godot-devkit/agents/scenes.md) | Arma el `.tscn` y deja las funciones en `pass` para completarlas |
 | [development](../../godot-devkit/agents/development.md) | Explica el código y señala la próxima línea |
-| [assets](../../godot-devkit/agents/assets.md) | Trae el dibujo o el sonido y lo deja listo en su carpeta |
-| [designer](../../godot-devkit/agents/designer.md) | Lo asienta en el nodo que ya colocó quien programa |
+| [assets](../../godot-devkit/agents/assets.md) | Importa dibujos y sonidos desde un directorio, o desde donde le pidieron buscar, y los deja listos |
 | [qa](../../godot-devkit/agents/qa.md) | Corre las pruebas y mira la pantalla |
 
 Comandos, en cualquier juego. No escriben la lógica. `/format` acomoda el texto del script solo si `gdformat` está.

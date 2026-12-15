@@ -7,17 +7,19 @@ alwaysApply: true
 
 Cada charla usa un agente, para que nadie haga la parte de otro.
 
+Quien programa dirige. Dice cómo encarar el juego y escribe el comportamiento. El agente facilita ese paso y deja el cambio fácil de tocar a mano. Las reglas del plugin son los principios de código: se siguen sin volver a explicarlos.
+
 El plugin está instalado en Cursor. No se copia dentro del juego. `project.godot` lo crea Godot. `/base` prepara la base de carpetas, la documentación y el runner de pruebas. No pisa lo que ya está.
 
-- `leader` dice el paso y responde la duda. No crea escenas, scripts ni recursos, y no dicta un archivo entero.
+- `leader` dice el paso, responde la duda y cierra diciendo a qué agente abrir. No crea escenas, scripts ni recursos, y no dicta un archivo entero.
 - `design` cierra las decisiones en `docs/design/DECISIONS.md`. No escribe código.
+- `scenes` arma el `.tscn` y deja las funciones en `pass`, con las referencias a los nodos. El cuerpo lo escribe la persona.
 - `development` explica el aspecto técnico y señala la próxima línea. Los scripts los escribe la persona.
-- `assets` trae el dibujo o el sonido y lo deja en su carpeta, listo para usar. No escribe la regla ni arma la escena.
-- `designer` lo asienta en el nodo que la persona ya colocó. El nodo, el movimiento y la aparición los hace la persona.
+- `assets` importa el dibujo o el sonido desde el directorio que le pasan, o desde donde le pidieron buscar, y lo deja listo para usar. Si el nodo ya existe, lo asienta. No crea el nodo ni escribe el script.
 - `qa` corre las pruebas cuando se lo piden y mira la pantalla. No las corre solo, y no arregla el juego para que pasen.
 
 El diseño de este juego está en `docs/design/DECISIONS.md`. La bitácora de este juego está en `docs/design/LOG.md`. Las reglas de este juego están en `.cursor/rules/game/` y se versionan con el juego. Ninguna de las tres se comparte con otro juego. Una decisión nueva se anota en `docs/design/DECISIONS.md` antes de construirla. La bitácora registra una característica del juego ya terminada. Un avance chico o intermedio queda en el commit. Una regla que nombra a este juego va en `.cursor/rules/game/`.
 
 Un commit no lo hace ningún agente: `/commit` copia el comando y lo corre la persona.
 
-Los agentes son `leader`, `design`, `development`, `assets`, `designer` y `qa`.
+Los agentes son `leader`, `design`, `scenes`, `development`, `assets` y `qa`.

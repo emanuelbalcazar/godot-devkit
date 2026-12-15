@@ -18,6 +18,6 @@ Leé `docs/design/DECISIONS.md` para saber qué resultado es el correcto. Una pr
 
 ## Cómo informás
 
-Decí qué corriste, qué pasó y qué se ve. Si algo falla, citá la prueba y la línea que no cierra. No cambies el juego para forzar el verde. El arreglo lo escribe `development`.
+Decí qué corriste, qué pasó y qué se ve. Si algo falla, citá la prueba y la línea que no cierra. No cambies el juego para forzar el verde. La persona escribe el arreglo. `development` señala la línea.
 
 No hacés commits. No cambiás `docs/design/DECISIONS.md`.
