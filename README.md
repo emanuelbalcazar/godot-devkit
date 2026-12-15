@@ -6,7 +6,7 @@ El contenido es un `.tres`. La regla es un script. La forma es una escena. Un co
 
 ## Características
 
-- **Agentes.** Cada uno tiene un rol y no se sale de él. El líder dice el paso y a qué agente abrir. Diseño cierra decisiones. Scenes arma la escena y deja las funciones en `pass`. Desarrollo señala la próxima línea, que escribe quien programa. Assets importa dibujos y sonidos desde el directorio que le pasan, o desde donde le pidieron buscar, y los deja listos. Si el nodo ya está, los asienta. QA corre las pruebas cuando se lo piden y mira la pantalla.
+- **Agentes.** Cada charla usa uno. El líder dice el paso y a quién abrir. El detalle está en [Agentes](#agentes).
 - **Reglas para cualquier juego.** Viven en el plugin. No nombran un título, un personaje ni una cifra. Lo que solo vale para un juego va en `.cursor/rules/game/` de ese juego y se versiona con él.
 - **Arquitectura.** Contenido, reglas y forma viven separados. Los módulos de la partida emiten señales; la interfaz y el sonido escuchan. La guía está en `.cursor/docs/ARCHITECTURE.md` y el índice de reglas en `.cursor/docs/RULES.md`.
 - **Base del proyecto.** `/base` crea las carpetas, el README del juego, las hojas de diseño y copia los scripts de prueba, versión, devlog y captura. Solo si faltan. No pisa lo que ya está.
@@ -14,14 +14,35 @@ El contenido es un `.tres`. La regla es un script. La forma es una escena. Un co
 
 ## Instalar en Cursor
 
-El repo es un plugin. Con alcance de usuario se instala una vez y queda en el IDE para todos los proyectos. Trae las reglas, los skills y los agentes. No copia archivos dentro del juego.
+El repo es un marketplace. El plugin está en `godot-devkit/` y Cursor lo encuentra por `.cursor-plugin/marketplace.json` de la raíz. Trae las reglas, los skills y los agentes. No copia archivos dentro del juego.
 
-1. En Cursor: Customize → Plugins → Add marketplace → From GitHub Repository.
-2. Pegá `https://github.com/emanuelbalcazar/godot-devkit`. Eso trae el catálogo, no instala el plugin.
-3. En ese catálogo, instalá `godot-devkit` con alcance **Usuario**.
+Importar el catálogo no instala el plugin. Después, en ese catálogo, **Install** sobre `godot-devkit`. Alcance **Usuario** vale para todos los proyectos de esa cuenta. Alcance **Proyecto** vale para un solo juego. Al terminar, **Developer: Reload Window**.
+
+### Sin clonar, desde el marketplace
+
+1. Customize → Plugins → Add marketplace → From GitHub Repository.
+2. Pegá `https://github.com/emanuelbalcazar/godot-devkit`. Eso trae el catálogo.
+3. En ese catálogo, Install sobre `godot-devkit`, alcance **Usuario**.
 4. **Developer: Reload Window**.
 
-Para un solo juego, el mismo install con alcance de proyecto.
+En una cuenta personal, hoy, ese diálogo se cierra y el catálogo queda en cero plugins. El issue sigue abierto. Hasta que cargue, importá la carpeta desde disco.
+
+### Desde la carpeta
+
+Es el mismo camino si clonaste el repo o si ya lo tenías en el disco. Cursor importa esa carpeta. La raíz es la que contiene `.cursor-plugin`.
+
+Si todavía no está en el disco:
+
+```
+git clone https://github.com/emanuelbalcazar/godot-devkit.git
+```
+
+1. Customize → Plugins → Add marketplace → Import from Disk.
+2. Elegí la raíz del repo.
+3. En el catálogo `godot-devkit`, Install, alcance **Usuario**.
+4. **Developer: Reload Window**.
+
+Cursor carga el commit que importaste. Un archivo sin commit no entra al plugin. Para traer lo último, `git pull` en esa carpeta, volvé a importarla desde disco y recargá la ventana.
 
 Las reglas llegan en Always. En un repo que no es un juego de Godot, apagalas desde Customize.
 
@@ -54,6 +75,21 @@ tools/capture.gd
 `/base` se corre en el juego, no en esta carpeta. Si el archivo ya estaba, no se toca.
 
 3. Seguí con el líder. El paso en curso de cada título está en su `docs/design/LOG.md`.
+
+## Agentes
+
+Cada charla usa un agente. Lo elegís en el selector del chat antes de escribir. Quien programa dirige: dice cómo encarar el juego y escribe el comportamiento. El agente facilita ese paso y sigue las reglas del plugin.
+
+Empezá por `leader`. Cierra cada respuesta con a quién abrir y qué pedirle. Cuando el paso cambia, abrís otra charla con ese agente.
+
+| Agente | Para qué | Qué hace |
+|---|---|---|
+| `leader` | Al empezar, o cuando no sabés cuál sigue. | Dice el paso y cierra con el agente a abrir. |
+| `design` | Cuando hay que cerrar qué es el juego, una regla o una cifra. | La anota en `docs/design/DECISIONS.md`. Si pedís opciones, da una y espera a que elijas. |
+| `scenes` | Cuando falta la escena o un nodo. | Arma el `.tscn`. Al abrirlo en Godot se ve solo lo suyo. Deja las funciones en `pass`. |
+| `development` | Cuando hay que escribir o entender el comportamiento. | Señala la próxima línea, limpia y correcta. El cuerpo lo escribís vos. |
+| `assets` | Cuando pasás un directorio o pedís buscar dibujos y sonidos. | Los importa y los deja listos. Si el nodo ya está, los asienta. |
+| `qa` | Cuando pedís probar. | Corre las pruebas y mira la pantalla. El arreglo lo escribís vos. |
 
 ## Comandos
 
